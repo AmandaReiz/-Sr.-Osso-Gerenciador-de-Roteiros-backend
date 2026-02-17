@@ -1,28 +1,40 @@
-// 1. Minha lista, minha "base de dados"
 let roteiros = [
-    { titulo: "Se você tomar banho gelado todos os dias", status: "postado" },
-    { titulo: "E se você comer carne crua todos os dias", status: "pendente" },
-    { titulo: "Se você nunca dormisse", status: "postado" },
-    { titulo: "Se você nunca escovasse os dentes", status: "pendente" },
+    { titulo: "E se você comer carne crua todos os dias", status: "trabalhando", progresso: 4 }, 
+    { titulo: "E se você fosse criado por homo sapiens", status: "trabalhando", progresso: 2 }, 
+    { titulo: "Se você nunca escovasse os dentes", status: "pendente", progresso: 0 },
 ];
 
-// 2. Função para listar os roteiros
-function listarRoteiros() {
-    console.log("--Lista de Produção do canal Shorts Sr. Osso--");
-    for ( let i = 0; i < roteiros.length; i++) {
-        console.log(roteiros[i].titulo + " - " + roteiros[i].status);
-    }
 
-}
-// 3. Função para contar quantos vídeos faltam postar (Usando IF e CONTADOR)
-function listarPendentes() {
-    let contador = 0;
-    for ( let i = 0; i < roteiros.length; i++) {
-        if (roteiros[i].status !== "postado") {
-            contador++;
+const etapasChecklist = [
+    "1. gerar tema",
+    "2. gerar falas e cenas",
+    "3. gerar prompt IA vídeo",
+    "4. VoiceOver e edição final",
+];
+
+console.log("-- Lista de Roteiros Pendentes --");
+console.log("--Lista de Roteiros Pendentes--", roteiros.filter(roteiro => roteiro.status === "pendente"));
+
+console.log("\n-- Detalhamento dos que estão em Produção --");
+
+function verProgresso() {
+    let emAndamento = roteiros.filter(r => r.status === "trabalhando");
+
+    emAndamento.forEach(roteiro => {
+        console.log(`\n🎬 VÍDEO: ${roteiro.titulo}`);
+        
+        
+        for (let i = 0; i < etapasChecklist.length; i++) {
+            let numeroEtapa = i + 1; 
+
+            if (numeroEtapa < roteiro.progresso) {
+                console.log(`  [✅] ${etapasChecklist[i]}`);
+            } else if (numeroEtapa === roteiro.progresso) {
+                console.log(`  [🚀] AGORA: ${etapasChecklist[i]}`);
+            } else {
+                console.log(`  [  ] ${etapasChecklist[i]}`);
+            }
         }
-    } console.log("Faltam " + contador + " vídeos para postar.");
-    console.log(" --Lista de Roteiros Pendentes--", roteiros.filter(roteiro => roteiro.status === "pendente"));
+    });
 }
-listarRoteiros();
-listarPendentes();
+verProgresso();

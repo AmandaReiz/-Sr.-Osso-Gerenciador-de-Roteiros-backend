@@ -1,0 +1,164 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body { 
+    background-color: #f4f7f6; 
+    font-family: 'Inter', sans-serif; 
+    min-height: 100vh;
+}
+
+/* Navbar Glassmorphism */
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 40px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+}
+
+.profile-section { display: flex; align-items: center; gap: 15px; }
+
+.profile-photo {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    padding: 2px;
+    background: linear-gradient(135deg, #6200ee, #03dac6); 
+    transition: transform 0.3s ease;
+}
+
+.profile-photo img {
+    width: 100%; height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #fff;
+}
+
+.profile-name {
+    font-size: 1.25rem;
+    font-weight: 800;
+    background: linear-gradient(90deg, #6200ee, #333);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* YouTube Link Style */
+.youtube-link {
+    display: flex; align-items: center; justify-content: center;
+    padding: 10px; border-radius: 12px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+}
+
+.youtube-link:hover {
+    background: rgba(255, 0, 0, 0.1);
+    border-color: rgba(255, 0, 0, 0.3);
+    transform: translateY(-2px);
+}
+
+.youtube-icon {
+    width: 26px; height: 26px;
+    fill: #6200ee;
+    transition: all 0.3s ease;
+}
+
+.youtube-link:hover .youtube-icon {
+    fill: #ff0000;
+    filter: drop-shadow(0 0 8px rgba(255, 0, 0, 0.4));
+}
+
+/* Header & Inputs */
+header { padding: 40px 20px; text-align: center; }
+
+.add-video-bar {
+    display: flex; flex-wrap: wrap; justify-content: center;
+    max-width: 600px; margin: 0 auto; gap: 12px;
+}
+
+.add-video-bar input {
+    flex: 1; min-width: 250px;
+    padding: 14px 25px; border-radius: 30px;
+    border: 1px solid rgba(0,0,0,0.05);
+    outline: none; font-size: 1rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.header-buttons { display: flex; gap: 10px; }
+
+#btn-adicionar, #btn-exportar, #label-importar {
+    display: flex; align-items: center; justify-content: center;
+    border: none; cursor: pointer; transition: all 0.3s ease;
+}
+
+#btn-adicionar {
+    background-color: #6200ee; color: white;
+    width: 50px; height: 50px; border-radius: 50%;
+    font-size: 1.2rem;
+}
+
+#btn-adicionar:hover { transform: rotate(90deg) scale(1.1); background-color: #3700b3; }
+#btn-adicionar:active { background-color: #03dac6; transform: scale(0.9); }
+
+#btn-exportar, #label-importar {
+    background: white; color: #666;
+    width: 45px; height: 45px; border-radius: 50%;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+#btn-exportar:hover, #label-importar:hover { background: #6200ee; color: white; }
+
+/* Grid & Cards */
+#container-roteiros {
+    display: flex; flex-wrap: wrap; justify-content: center;
+    gap: 25px; padding: 20px;
+}
+
+.card {
+    background: white; border-radius: 24px; padding: 25px;
+    width: 320px; position: relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    transition: 0.3s;
+}
+
+.card:hover { transform: translateY(-5px); box-shadow: 0 15px 40px rgba(0,0,0,0.1); }
+
+.card-titulo { font-size: 1.2rem; font-weight: 700; color: #333; margin-bottom: 15px; padding-right: 30px; }
+
+.btn-excluir {
+    background: none; border: none; color: #eee;
+    cursor: pointer; position: absolute; top: 25px; right: 20px;
+    transition: 0.3s;
+}
+
+.btn-excluir:hover { color: #ff4757; transform: scale(1.2); }
+
+.barra-container { background: #f0f0f0; height: 8px; border-radius: 10px; margin: 20px 0; }
+.barra-preenchimento { 
+    background: linear-gradient(90deg, #6200ee, #03dac6); 
+    height: 100%; border-radius: 10px; transition: width 0.5s ease; 
+}
+
+
+.checklist li { font-size: 0.95rem; margin: 12px 0; color: #bbb; display: flex; align-items: center; gap: 12px; }
+.checklist li.concluida { color: #27ae60; }
+.checklist li.atual { color: #6200ee; font-weight: 700; }
+
+.btn-proximo {
+    width: 100%; padding: 14px; border: none; border-radius: 15px;
+    background: #6200ee; color: white; font-weight: bold;
+    cursor: pointer; transition: 0.3s;
+}
+
+.btn-proximo:hover { background: #3700b3; box-shadow: 0 5px 15px rgba(98, 0, 238, 0.3); }
+
+footer { text-align: center; padding: 60px; color: #ccc; font-weight: bold; }
+
+.nav-links {
+    list-style: none !important;
+}
